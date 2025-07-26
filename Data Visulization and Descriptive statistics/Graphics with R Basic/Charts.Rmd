@@ -1,0 +1,233 @@
+---
+pdf_document: default
+html_document: default
+output: pdf_document
+---
+```{r my first chunk}
+```
+
+
+```{r my first chunk1}
+```
+
+
+```{r my first chunk2}
+```
+
+R tip:  The HistData package provides a collection of small data sets that are interesting and important in the history of statistics and data visualization.
+
+**Bar Chart** A bar chart is a type of graph that displays the distribution of a categorical variable. It is useful for comparing the frequencies or proportions of different categories.
+
+```{r Bar Chart}
+# create a bar chart of the table 
+# of gear counts in the mtcars data 
+data("mtcars")
+table(mtcars$gear)
+barplot(table(mtcars$gear), 
+        xlab = "Number of Gears", 
+        ylab = "Frequency", 
+        main = "Bar chart of gear counts")
+
+```
+
+**Scatter Plot** A scatter plot is a type of graph that displays the relationship between two variables. It is useful for identifying trends, patterns, and outliers in data sets.
+
+```{r scatter plot}
+# create a scatter plot of mtcars data 
+plot(mtcars$wt, mtcars$mpg, 
+	xlab = "Weight (1000 lbs)", 
+	ylab = "Miles per gallon (mpg)", 
+	main = "Scatter plot of weight vs. mpg")
+
+```
+Box Plots
+A box plot is a type of graph that displays the distribution of a numerical variable. It is useful for identifying the median, quartiles, and outliers in data sets. 
+
+```{r Box plot}
+# create a box plot of the horsepower 
+# variable in the mtcars data 
+boxplot(mtcars$hp, 
+	xlab = "Horsepower", 
+	main = "Box plot of horsepower")
+
+```
+
+In the example below,  I have made 4 graphs in one screen. By using the ~ sign, I can visualize how the spread (of Sepal Length)  is across various categories ( of Species). In the last two graphs I have shown the example of color palettes. A color palette is a group of colors that is used to make the graph more appealing  and helping create visual distinctions in the data.
+```{r}
+data(iris)
+par(mfrow=c(2,2))
+boxplot(iris$Sepal.Length,col="red")
+boxplot(iris$Sepal.Length~iris$Species,col="red")
+boxplot(iris$Sepal.Length~iris$Species,col=heat.colors(3))
+boxplot(iris$Sepal.Length~iris$Species,col=topo.colors(3))
+
+
+```
+
+
+
+
+Pie Chart 
+```{r Pie chart}
+# Create a dataset 
+
+x <- c(30, 20, 10, 5, 35) 
+
+# Create a pie chart 
+pie(x, labels = c("Category 1", "Category 2", 
+				"Category 3", "Category 4", 
+				"Category 5"), 
+	main = "Pie Chart of x", 
+	col = rainbow(length(x))) 
+
+pie(table(iris$Species))
+```
+Heatmaps
+A heatmap is a type of graph that displays the intensity of a numerical variable in a matrix format. It is useful for identifying patterns and correlations in large data sets. 
+```{r Heat Map}
+# create a heatmap of the correlation 
+# matrix for the mtcars data 
+corr_matrix <- cor(mtcars) 
+heatmap(corr_matrix, 
+	xlab = "Variable", 
+	ylab = "Variable", 
+	main = "Heatmap of the correlation matrix")
+
+```
+
+Histogram
+A histogram is a type of graph that represents the distribution of continuous data. It breaks down the data into intervals or bins and counts the number of values that fall within each bin.
+```{r histogram}
+# Create a histogram of the "mtcars" dataset 
+data(mtcars) 
+hist(mtcars$mpg, breaks = 5, 
+	main = "Distribution of MPG", 
+	xlab = "Miles per Gallon", 
+	ylab = "Frequency") 
+
+```
+The following commands show this in a better way. In the code below, the main option sets the Title of Graph and the col option calls in the color pallete from RColorBrewer to set the colors.
+
+Notice, if number of breaks is less than number of colors specified, the colors just go to extreme values as in the “Set 3 8 colors” graph. If number of breaks is more than number of colors, the colors start repeating as in the first row.
+
+Note: We have used par(mfrow=c(2,5)) command to fit multiple graphs in same page for sake of clarity( see the code below).
+
+```{r Histogram}
+library(RColorBrewer)
+data(VADeaths)
+par(mfrow=c(2,3))
+hist(VADeaths,breaks=10, col=brewer.pal(3,"Set3"),main="Set3 3 colors")
+hist(VADeaths,breaks=3 ,col=brewer.pal(3,"Set2"),main="Set2 3 colors")
+hist(VADeaths,breaks=7, col=brewer.pal(3,"Set1"),main="Set1 3 colors")
+hist(VADeaths,breaks= 2, col=brewer.pal(8,"Set3"),main="Set3 8 colors")
+hist(VADeaths,col=brewer.pal(8,"Greys"),main="Greys 8 colors")
+hist(VADeaths,col=brewer.pal(8,"Greens"),main="Greens 8 colors")
+```
+
+Line charts
+
+Below is the line chart showing the increase in air passengers over given time period. Line Charts are commonly preferred when we are to analyse a trend spread over a time period. Furthermore, line plot is also suitable to plots where we need to compare relative changes in quantities across some variable (like time). Below is the code:
+
+```{r line chart}
+
+plot(AirPassengers,type="l")  #Simple Line Plot
+
+# Create a dataset 
+x <- ts(rnorm(100), 
+		start = c(2010, 1), 
+		frequency = 17) 
+
+# Create a time series graph 
+plot(x, type = "l", 
+	main = "Time Series Graph of x", 
+	xlab = "Year/Month", 
+	ylab = "Values", col = "blue") 
+gnp <- ts(cumsum(1 + round(rnorm(100), 2)),
+          start = c(1954, 7), frequency = 12)
+plot(gnp)
+```
+Pairs Function
+The pairs() function in R is a useful tool for visualizing relationships between multiple variables in a dataset. It creates a matrix of scatterplots, where each variable is plotted against every other variable. Here is an example of using the pairs() function with some of these arguments:
+```{r}
+# Create a dataset 
+data(mtcars) 
+x <- mtcars[, 1:6] 
+
+# Create a matrix of scatter plots 
+pairs(x, main = "Matrix of Scatter Plots of mtcars", 
+	col = "purple") 
+#png(filename="Rplot%03d.png")
+#dev.off()
+```
+pareto Chart
+A Pareto chart is a combination of a bar chart and a line chart used for visualization. In R Pareto charts, the right vertical axis is used for cumulative frequency while the left vertical axis represents frequency. They basically use the Pareto principle which says that 80% of effects are produced from 20% of causes of systems. Here, we have a bar chart that indicates the frequency of occurrence of the event in different categories in decreasing order (from left to right), and an overlaid line chart indicates the cumulative percentage of occurrences.
+
+Syntax: pareto.chart(x, ylab = “Frequency”, ylab2 = “Cumulative Percentage”, xlab, cumperc = seq(0, 100, by = 25), ylim, main, col = heat.colors(length(x)))
+
+```{r pareto Chart}
+# install and Load qcc package
+#Example 1
+#install.packages("qcc")
+library(qcc)
+# x axis numbers
+defect <- c(27, 789, 9, 65, 12, 109, 30, 15, 45, 621)
+
+# x axis titles
+names(defect) <- c("Too noisy", "Overpriced", "Food not fresh",
+				"Food is tasteless", "Unfriendly staff",
+				"Wait time", "Not clean", "Food is too salty",
+				"No atmosphere", "Small portions")
+
+pareto.chart(defect, xlab = "Categories", # x-axis label
+					ylab="Frequency", # label y left
+
+# colors of the chart		 
+col=heat.colors(length(defect)),
+
+# ranges of the percentages at the right
+cumperc = seq(0, 100, by = 20),
+
+# label y right
+ylab2 = "Cumulative Percentage",
+
+# title of the chart
+main = "Complaints of different customers"
+)
+
+
+
+
+#Example 2
+# x axis numbers
+defect <- c(7000, 4000, 5200, 3000, 800)
+
+# x axis titles
+names(defect) <- c("Class A", "Class B", "Class C",
+				"Class D", "Class E")
+
+pareto.chart(defect, xlab = "Categories",
+					ylab="Frequency",
+			col=heat.colors(length(defect)),
+			cumperc = seq(0, 100, by = 10),
+			ylab2 = "Cumulative Percentage",
+			main = "Defects"
+)
+
+
+```
+
+
+Mosaic Plot
+
+A mosaic plot can be used for plotting categorical data very effectively with the area of the data showing the relative proportions.
+
+```{r}
+data(HairEyeColor)
+mosaicplot(HairEyeColor)
+```
+You might have noticed that in some of the charts, their titles have got truncated because I’ve pushed too many graphs into same screen. For changing that, you can just change the ‘mfrow’ parameter for par.
+
+How to summarize lots of data ?
+You can use tableplot function from the tabplot package to quickly summarize a lot of data.
+
+

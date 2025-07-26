@@ -1,0 +1,78 @@
+
+https://nmmichalak.github.io/nicholas_michalak/blog_entries/2018/nrg01/nrg01.html
+What is mediation?
+There are many ways to define mediation and mediators. Here’s one way: Mediation is the process by which one variable transmits an effect onto another through one or more mediating variables. For example, as room temperature increases, people get thirstier, and then they drink more water. In this case, thirst transmits the effect of room temperature on water drinking.
+
+```{r libraries}
+library(tidyverse)
+library(knitr)
+library(lavaan)
+library(psych)
+library(MBESS)
+```
+```{r data}
+#I took the data from Table 3.1 in Mackinnon (2008, p. 56) [.csv]
+thirst_dat <- "C:\\Users\\DR.Ayesha\\Documents\\R-Workshop\\Reliability and mediation analysis\\mackinnon_2008_t3.1.csv" %>% read_csv(show_col_types = FALSE)
+
+#Print first and last five observations
+thirst_dat %>% 
+  headTail() %>% 
+  kable()
+```
+
+Visualize relationships
+It’s always a good idea to look at your data. Check some assumptions.
+```{r Assumptions}
+thirst_dat %>% 
+  select(room_temp, thirst, consume) %>% 
+  pairs.panels()
+```
+ IV (Room temperature) is associated with dv(water drinking) indirectly through mediator(thirstiness).
+Write model to test indirect effect using sem() from lavaan
+~ = Regress onto …
+Within the regression models, I label coefficients with the astrix.
+:= = Define a new parameter. Note when you define new parameter with :=, you can use the astrix to multiply values
+For more details about lavaan syntax, see the tutorials tab at the lavaan website (linked in Resources below)
+```{r model}
+mod1 <- "# a path
+         thirst ~ a * room_temp
+
+         # b path
+         consume ~ b * thirst
+
+         # c prime path 
+         consume ~ cp * room_temp
+
+         # indirect and total effects
+         ab := a * b
+         total := cp + ab"
+
+
+```
+
+Fit model
+You must specify bootstrapping in the sem() function
+```{r}
+fsem1 <- sem(mod1, data = thirst_dat, se = "bootstrap", bootstrap = 10000)
+```
+
+```{r mediation and summary}
+
+summary(fsem1, standardized = TRUE)
+```
+Print all model parameters
+In the boot.ci.type argument, I ask for bias-corrected and accelerated confidence intervals.
+```{r}
+parameterestimates(fsem1, boot.ci.type = "bca.simple", standardized = TRUE) %>% 
+  kable()
+
+```
+
+Test the same model using mediate() from psych
+
+
+```{r}
+library(psych)
+mediate(consume ~ room_temp + thirst, data = thirst_dat, n.iter = 10000) %>% print(short = FALSE)
+```
+

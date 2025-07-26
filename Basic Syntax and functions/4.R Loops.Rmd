@@ -1,0 +1,179 @@
+---
+title: "For and While loop"
+output:
+  pdf_document: default
+  html_notebook: default
+  html_document:
+    df_print: paged
+---
+
+Try executing this chunk by clicking the *Run* button within the chunk or by placing your cursor inside it and pressing *Ctrl+Shift+Enter*.
+
+The for loop executes a statement repetitively until a variable's value is no longer contained in the sequence seq. The syntax is for (var in seq) statement
+
+for(variable in sequence){
+Do something
+}
+
+```{r for loop}
+
+# Example 1
+for (i in 1:10)  print("Hello")
+```
+
+```{r Example 2 }
+
+for(i in seq(1,3,0.5))
+{
+  i=i
+  print(i)
+}
+#Example 2:Print even integers
+data<-c(1,2,3,4,5,6,7,8,9)
+for (i in data)
+{
+  if(i%%2==0)
+    print(i)
+}
+
+#Write the same program to print odd integers.
+```
+
+A while loop executes a statement repetitively until the condition is no longer true. The syntax is while (cond) statement
+while(condition)
+{
+Do something
+}
+
+```{r while loop}
+#Example 1 
+i<-10
+ while (i > 0) {print("Hello"); i <- i - 1}
+
+#Example 2
+while (i<5){
+  print(i)
+  i<-i+1
+}
+```
+If Statement
+if(condition){
+Do something
+
+}
+else{
+Do something else
+}
+
+
+```{r if else statement}
+#Example
+check.bool <- function(x)
+ {
+ if(x == 1)
+ {
+# if the input is equal to 1, print hello
+print("hello")
+}else
+{
+ # otherwise print goodbye
+ print("goodbye")
+ }
+}
+
+ check.bool(1)
+ check.bool(0)
+ check.bool("k")
+ check.bool(FALSE)
+
+```
+
+**ifelse statement**
+
+```{r example (if else statement)}
+a <- c(1, 1, 0, 1)
+b <- c(2, 1, 0, 1)
+
+# this checks each element of a and each element of b
+ifelse(a == 1 & b == 1, "Yes", "No")
+ # this only checks the first element of a and the first element of b
+ # it only returns one result
+ ifelse(a == 1 && b == 1, "Yes", "No")
+
+```
+
+**apply(), lapply(), sapply()**
+The apply() function can perform a loop to go through the data and apply
+a function. The function can be the mean() function from R or it can be a
+customized function. The use of the apply() function is to avoid the use of
+loops. The apply() function can take list, matrix, or array.
+To use the apply() function, you create random data:
+```{r apply()}
+set.seed(123);
+var1 <- rnorm(100, mean=2, sd=1);
+var2 <- rnorm(100, mean=3, sd=1);
+var3 <- rnorm(100, mean=3, sd=2);
+data <- data.frame(var1, var2, var3);
+data
+# can use the apply() function with a mean() function:
+apply(data,1,mean)     #1 indicates operation overrows
+apply(data,2,mean)     #2 indicates operation over columns
+
+#apply() and lapply() are very similar, just that the output of lapply()
+#is a list. You can use lapply() as follows:
+lapply(data$var1, mean)
+
+#sapply() is very similar to lapply(), just that the output is a vector:
+  sapply(data$var1, mean)
+```
+Sampling
+You can do random sampling using the sample() function:
+```{r random sampling}
+set.seed(123);
+var1 <- rnorm(100, mean=2, sd=1);
+ var2 <- rnorm(100, mean=3, sd=1);
+ var3 <- rnorm(100, mean=3, sd=2);
+ data <- data.frame(var1, var2, var3);
+ sample(data$var1, 5, replace=TRUE)   #sample with replacement
+#data$var1 is the data, 5 is the number of items to select from, and replace=TRUE means that the chosen item can be repeated. If replace=FALSE, the chosen item cannot be repeated.
+```
+
+Stratified Random Sampling by using dplyr package
+```{r stratified random sampling}
+
+library(dplyr)
+data(iris);
+ summary(iris)
+#Stratified random sample
+iris_sample <- iris %>%
+ group_by(Species) %>%
+ sample_n(13)
+iris_sample
+```
+
+Next session
+Reading files from internet
+1. find URL of file
+2. Define destination file
+3. Define file path
+4. Download and view file
+
+https://catalog.data.gov/dataset?res_format=CSV&organization=city-of-new-york
+```{r Downloading file from internet}
+library(curl)
+#define URL location
+url<-"https://data.cityofnewyork.us/api/views/brsj-szf5/rows.csv?accessType=DOWNLOAD"
+#define destination for file
+destfile <- "C:/Users/DR.Ayesha/Documents/R-Workshop/Basic Syntax and functions/rows.csv"
+download.file(url, destfile)
+
+```
+```{r another method}
+# install.packages("RCurl")
+library(RCurl)
+URL <- "https://d396qusza40orc.cloudfront.net/getdata%2Fdata%2Fss06hid.csv"
+x <- getURL(URL)
+out <- read.csv(textConnection(x))
+head(out[1:6])
+```
+

@@ -1,0 +1,11 @@
+name: Document
+title:
+username:
+account: rpubs
+server: rpubs.com
+envVars: rpubs.com
+hostUrl: https://api.rpubs.com/api/v1/document/1127442/2605a760ac234e35914f362bcc7c41dc
+appId: https://api.rpubs.com/api/v1/document/1127442/2605a760ac234e35914f362bcc7c41dc
+bundleId: http://rpubs.com/publish/claim/1127442/d4247be73b534b708563fcccd156bc3c
+url: 1702109012.87337
+version: 1

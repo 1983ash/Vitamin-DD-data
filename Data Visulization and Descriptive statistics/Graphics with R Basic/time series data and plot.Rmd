@@ -1,0 +1,30 @@
+
+title: "Time series R Notebook"
+output: html_notebook
+
+Creating a time series
+The ts() function will convert a numeric vector into an R time series object. The format is ts(vector, start=, end=, frequency=) where start and end are the times of the first and last observation and frequency is the number of observations per unit time (1=annual, 4=quartly, 12=monthly, etc.).
+
+ the file http://robjhyndman.com/tsdldata/data/fancy.dat contains monthly sales for a souvenir shop at a beach resort town in Queensland, Australia, for January 1987-December 1993 (original data from Wheelwright and Hyndman, 1998). We can read the data into R by typing:
+
+```{r souvenir}
+#install.packages("readr)
+library(readr)
+fancy_dat <- read_csv("fancy.dat.txt")
+
+head(fancy_dat)
+souvenirtimeseries <- ts(fancy_dat, frequency=12, start=c(1987,1))
+ souvenirtimeseries
+ plot.ts(souvenirtimeseries)
+```
+
+Add a new chunk by clicking the *Insert Chunk* button on the toolbar or by pressing *Ctrl+Alt+I*.
+
+```{r}
+kings_dat <- read_csv("kings.dat.txt")
+head(kings_dat)
+kingstimeseries <- ts(kings_dat)
+kingstimeseries
+  plot(kingstimeseries)
+```
+

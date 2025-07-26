@@ -1,0 +1,103 @@
+---
+title: "Practice"
+author: "Ayesha"
+date: "`r Sys.Date()`"
+output: pdf_document
+---
+1. Write down 10 names under the variable "Name" and another variable "Attendance" either p or a. Now separate them as present and absent.
+
+```{r Activity 1}
+x=c("Ahmed","sara","ALi","Asim","Rizwan","Ayesha","Rafia","Faiza","Soniya","Javeria")
+y=c("a","p","p","p","a","a","p","p","p","p")
+data.frame(x,y)
+w=which(y=="p")
+xp=x[w]
+xa=x[-w]
+xp
+xa
+```
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+Activity 2
+1.load a data set (cars)
+2.name the chunk as cars
+3.find total no of rows and columns
+4. check class of (cars)
+5. Check structure of (cars)
+6. Construct a plot of data cars
+7. add a title to this plot
+8. construct a histogram of both variables
+9. construct a box plot for both variables
+10.Add title to the box plot
+11.Add color to the boxplot, use blue and red color
+12. now use function par()to show all the constructed plots in 3 rows and 2 columns and square plot region
+
+
+```{r cars }
+cars
+nrow(cars)
+ncol(cars)
+class(cars)
+str(cars)
+par(mfrow=c(3,4),pty="s")
+plot(cars)
+plot(cars,main="plot of cars")
+hist(cars$speed)
+hist(cars$dist)
+boxplot(cars)
+boxplot(cars,main="Box plot for dist and speed")
+boxplot(cars,col=c("blue",("red")))
+```
+Activity 3
+1.get working directory by using getwd() command.
+2.read customer_churn csv file
+3.Look at the first 6 observations
+4.Check the dimension of the data
+5.change the column names by putting "_" sign instead of " " by using gsub()command.
+6. Check for missing values in the data set.
+6.Fit the multiple linear regression model to all the variables (y=customer value)
+```{r }
+getwd()
+churn_data = read.csv("C:\\Users\\DR.Ayesha\\Documents\\R-Workshop\\customer_churn.csv")
+
+head(churn_data)
+
+dim(churn_data)
+
+# Change the column names
+names(churn_data) = gsub(" ", "_", names(churn_data))
+names(churn_data)
+head(churn_data)
+is.na.data.frame(churn_data)
+sum(is.na(churn_data))
+library(tidyverse)
+model<-lm(Customer.Value~.,data=churn_data)
+summary(model)
+
+```
+Activity 4
+1.Read the dataset Storesol
+2.Explor the data by using head()function.
+3.create a factor of variable Gender
+4. Use unique()command to verify the levels in step 3.
+5. Use sort() command to sort Age variable in increasing order
+6. Take values of Male and Female and store it in a variable x.use labels() and construct a pie chart and give title and colors(green and blue) to the segments.
+7. construct a bar chart bys using variable age using r basic function and ggplot()function.
+
+
+```{r}
+head(Storesol)
+table(Storesol$Gender)
+factor(Storesol$Gender)
+unique(Storesol$Gender)
+table(factor(Storesol$Gender))
+sort(Storesol$Age,decreasing=FALSE)
+x<-c(10,30)
+labels<-c("Male","Female") 
+pie(x,labels,main="Pie Chart",col=c("green","blue") )
+barplot(Storesol$Age)
+
+```
+
